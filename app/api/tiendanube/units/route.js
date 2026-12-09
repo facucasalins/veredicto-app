@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { timingSafeEqual } from "crypto";
 import { SESSION_COOKIE, verifySession, authDisabled } from "@/lib/auth";
 import { tnStores } from "@/lib/tiendanube";
+import { tnApiFetch } from "@/lib/tnproxy";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -30,7 +31,7 @@ async function tnGet(store, path) {
   const headers = { Authentication: `bearer ${store.token}`, "User-Agent": ua, "Content-Type": "application/json" };
   for (let i = 0; i <= 3; i++) {
     let res;
-    try { res = await fetch(`${API}/${store.store_id}${path}`, { headers, cache: "no-store", signal: AbortSignal.timeout(25000) }); }
+    try { res = await tnApiFetch(`${API}/${store.store_id}${path}`, { headers, cache: "no-store", signal: AbortSignal.timeout(25000) }); }
     catch (e) { if (i < 3) { await sleep(500 * 2 ** i); continue; } throw e; }
     if (res.status === 429 || res.status >= 500) { if (i < 3) { await sleep(Math.min(500 * 2 ** i, 8000)); continue; } throw new Error(`TiendaNube ${res.status}`); }
     if (res.status === 404) return []; // página fuera de rango

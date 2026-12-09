@@ -325,6 +325,9 @@ pushear a `main` sin romper prod.
 - `TIENDANUBE_STORES` (JSON `[{name,store_id,token,account?,ventas?}]`, LEGADO) — `ventas`:
   `"pagadas"`|`"no_canceladas"`. En Vercel es Sensitive (no se puede leer). Mientras exista, sus valores
   pisan a tiendas.js; cuando todas las marcas tengan su `TN_TOKEN_*` y anden, se borra. `TIENDANUBE_UA`.
+- `TN_PROXY_URL` + `TN_PROXY_KEY` — salida a la API de Tienda Nube por IP fija (intermediario n8n en el
+  VPS, ver `lib/tnproxy.js`). Partners bloquea llamadas de IPs no registradas: sin esto en prod, la
+  banda de Tienda Nube se queda sin datos. Vacío = directo.
 - `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL` (`claude-sonnet-4-6`) — generador, cerebro, match-hooks y chat.
 - `TIKTOK_ACCESS_TOKEN`, `TIKTOK_APP_ID`, `TIKTOK_SECRET` (+ `TIKTOK_ADVERTISERS` JSON opcional para
   limitar cuentas) — TikTok Ads. Sin esto, el dropdown muestra solo Meta.
