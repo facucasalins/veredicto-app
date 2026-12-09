@@ -4,6 +4,14 @@ Registro de cambios por versión. **V 1.N = número del PR mergeado** — es el 
 app muestra en el header ("V 1.N ▮▮▮"), así se confirma de un vistazo qué versión corre en prod.
 Regla de la casa: cada PR suma su entrada acá ANTES de mergearse.
 
+## V 1.43 — Tienda Nube por IP fija
+- Tiendanube Partners exige registrar las IPs que llaman a la API (bloqueo desde el 20/12/2026) y
+  Vercel no tiene IP fija. **`lib/tnproxy.js`** (`tnApiFetch`): si está `TN_PROXY_URL`, las llamadas a
+  la API pasan por el intermediario de n8n (`/webhook/tn-proxy`, VPS 187.127.55.34) con la clave
+  `TN_PROXY_KEY`; devuelve el mismo status, headers (`x-total-count`, `x-rate-limit-*`) y cuerpo.
+- Sin `TN_PROXY_URL` todo sigue directo como antes (volver atrás = borrar la variable + redeploy).
+- Lo usan `tnFetch` de `lib/tiendanube.js` y `/api/tiendanube/units`.
+
 ## V 1.42 — Tiendas de Tienda Nube: solo el token en Vercel
 - **`lib/tiendas.js`**: datos fijos de cada tienda (name, store_id, cuenta de Meta, criterio de venta).
   No son secretos, viven en el repo.
